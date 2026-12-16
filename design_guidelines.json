@@ -1,0 +1,152 @@
+{
+  "app_name": "ORGANIZA AI",
+  "personality": "7 Dark-First Utility (customized with Emerald Green #10B981, Deep Navy-Black #0B1426, and Dark Teal Cards)",
+  "personality_one_liner": "Command-center precision and premium dark financial calm with smart offline intelligence.",
+  "color": {
+    "surface": "#0B1426",
+    "onSurface": "#F8FAFC",
+    "surfaceSecondary": "#121E33",
+    "onSurfaceSecondary": "#F1F5F9",
+    "surfaceTertiary": "#1A2B47",
+    "onSurfaceTertiary": "#94A3B8",
+    "surfaceInverse": "#FFFFFF",
+    "onSurfaceInverse": "#0B1426",
+    "brand": "#10B981",
+    "brandPrimary": "#10B981",
+    "onBrandPrimary": "#070C11",
+    "brandSecondary": "#A7F3D0",
+    "onBrandSecondary": "#064E3B",
+    "brandTertiary": "#064E3B",
+    "onBrandTertiary": "#A7F3D0",
+    "success": "#10B981",
+    "onSuccess": "#070C11",
+    "warning": "#F59E0B",
+    "onWarning": "#070C11",
+    "error": "#EF4444",
+    "onError": "#FFFFFF",
+    "info": "#38BDF8",
+    "onInfo": "#070C11",
+    "border": "#1F3152",
+    "borderStrong": "#10B981",
+    "divider": "#162540",
+    "muted": "#7C8FA6",
+    "onBrand": "#070C11"
+  },
+  "typography": {
+    "displayFontFamily": "Plus Jakarta Sans",
+    "textFontFamily": "Geist",
+    "scale": {
+      "sm": 12,
+      "base": 14,
+      "lg": 16,
+      "xl": 20,
+      "2xl": 24
+    }
+  },
+  "spacing": {
+    "rule": "Generous vertical breathing room with 16px horizontal container padding and tight component rhythm.",
+    "xs": 4,
+    "sm": 8,
+    "md": 12,
+    "lg": 16,
+    "xl": 24,
+    "2xl": 32,
+    "3xl": 48
+  },
+  "radius_tokens": {
+    "sm": 6,
+    "md": 12,
+    "lg": 20,
+    "pill": 999
+  },
+  "shadow_tier": "1",
+  "navigation": "bottom_tabs",
+  "icon_set": "Ionicons",
+  "glassmorphism": {
+    "enabled": true,
+    "do's": [
+      "Apply translucent glass card surfaces on dark navy backdrop with subtle 1px border #1F3152",
+      "Use floating bottom tab bar with glass blur effect over scrolling content"
+    ],
+    "dont's": [
+      "Do not use heavy white drop shadows in dark mode",
+      "Do not obscure primary financial text over glass layers"
+    ]
+  },
+  "platform_libraries": {
+    "glass": {
+      "ios": "expo-glass-effect",
+      "android": "expo-blur",
+      "low_end_android_fallback": "solid surfaceSecondary"
+    },
+    "image": "expo-image",
+    "blur": "expo-blur",
+    "bottom_sheet": "@gorhom/bottom-sheet",
+    "animation": "react-native-reanimated",
+    "gesture": "react-native-gesture-handler"
+  },
+  "screens": [
+    {
+      "name": "Início",
+      "purpose": "Overview of current balance, cash flow, monthly summary, and upcoming bills.",
+      "states": {
+        "loading": "Centered emerald spinner with dark obsidian backdrop.",
+        "empty": "Wallet illustration + 'Nenhum lançamento recente' + 'Adicionar Receita/Despesa' button.",
+        "error": "Readable error message + Retry button."
+      },
+      "layout": "Header with 'ORGANIZA AI' logo, tagline, and offline badge; Saldo Atual balance card with large R$ amount and mini-cards for Receitas (green) and Despesas (red); month navigation selector; Resumo do Mês progress card; Próximas Contas list with status badges and due dates."
+    },
+    {
+      "name": "Calendário",
+      "purpose": "Financial calendar tracking due dates, payments, and reminders with color-coded day dots.",
+      "states": {
+        "loading": "Centered emerald spinner.",
+        "empty": "Calendar illustration + 'Nenhum compromisso neste mês' + 'Adicionar compromisso' button.",
+        "error": "Readable error message + Retry button."
+      },
+      "layout": "Month grid (Dom-Sáb) with indicator dots (Red for due dates, Green for paid, Yellow for today, Blue for reminders); Compromissos do mês list; '+ Adicionar compromisso' action button."
+    },
+    {
+      "name": "Lançamentos",
+      "purpose": "CRUD interface for registering incomes and expenses with category and date selector.",
+      "states": {
+        "loading": "Centered emerald spinner.",
+        "empty": "List icon + 'Nenhum lançamento cadastrado' + 'Novo Lançamento' button.",
+        "error": "Readable error message + Retry button."
+      },
+      "layout": "Receita/Despesa segmented toggle tabs at top; form inputs for Descrição, Valor (R$), Categoria dropdown, and Data; green 'Salvar Lançamento' primary CTA button; offline storage status info block."
+    },
+    {
+      "name": "Relatórios",
+      "purpose": "Financial analytics with charts, category breakdowns, and monthly comparisons.",
+      "states": {
+        "loading": "Centered emerald spinner.",
+        "empty": "Chart illustration + 'Sem dados suficientes para relatórios' + 'Cadastrar lançamentos' button.",
+        "error": "Readable error message + Retry button."
+      },
+      "layout": "Sub-tabs for Visão Geral, Categorias, and Evolução; Comparativo Mensal bar chart card; Gastos por Categoria breakdown (Moradia 38,7%, Transporte 17,9%, Alimentação 16,2%, Contas 10,8%, etc.); Receitas x Despesas comparison bars; AI Financial Insights list."
+    },
+    {
+      "name": "Dívidas e Parcelas",
+      "purpose": "Track active and completed loans/installments with progress bars and remaining balance.",
+      "states": {
+        "loading": "Centered emerald spinner.",
+        "empty": "Shield illustration + 'Nenhuma dívida ou parcela cadastrada' + 'Adicionar dívida' button.",
+        "error": "Readable error message + Retry button."
+      },
+      "layout": "Tabs for Ativas, Concluídas, and Todas; Debt cards featuring progress bars ('Parcela atual: 10/24', 42%), remaining amount ('Restam: R$ 12.300,00'), and 'Marcar como paga' action button."
+    },
+    {
+      "name": "Mais",
+      "purpose": "Settings, local SQLite backup, restoration, and CSV data export.",
+      "states": {
+        "loading": "Centered emerald spinner.",
+        "empty": "Settings icon + 'Opções indisponíveis' + 'Recarregar' button.",
+        "error": "Readable error message + Retry button."
+      },
+      "layout": "App configuration items; Local SQLite Backup & Restore actions; Export CSV button; Offline mode status indicator."
+    }
+  ],
+  "images": {},
+  "instructions_to_main_agent": "Ensure absolute adherence to dark theme #0B1426 background, #10B981 emerald green primary actions, and dark teal #121E33 cards. SQLite offline-first architecture with mock demo data on first load. No external network requests or authentication required."
+}
